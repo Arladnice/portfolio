@@ -34,15 +34,15 @@ const highlights = [
 const stackGroups = [
   {
     title: "Frontend Core",
-    items: ["React 19", "Next.js 15", "TypeScript (strict)", "Tailwind CSS v4", "Zustand / Redux Toolkit"],
+    items: ["React 19", "Next.js 15 / 16", "TypeScript (strict)", "Tailwind CSS v4", "Zustand / Redux Toolkit"],
   },
   {
     title: "Data & Forms",
-    items: ["TanStack Query", "React Hook Form", "Zod", "Ant Design", "styled-components"],
+    items: ["TanStack Query / Table", "React Hook Form", "Zod", "Ant Design", "styled-components"],
   },
   {
     title: "Backend & Realtime",
-    items: ["Python / FastAPI", "WebSocket / Socket.IO", "SignalR", "Node.js", "REST API / OpenAPI"],
+    items: ["NestJS / Node.js", "PostgreSQL (pgvector) / Redis", "Python / FastAPI", "WebSocket / SSE / SignalR", "REST API / OpenAPI"],
   },
   {
     title: "Графика и QA",

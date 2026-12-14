@@ -6,6 +6,7 @@ import ProjectCard, { type ProjectCardProps } from "./ProjectCard";
 import drawitImg from "../../public/drawit.png";
 import elouImg from "../../public/elou-avt.png";
 import crashGameImg from "../../public/crash-game.png";
+import finopsImg from "../../public/finops-copilot.png";
 
 type ProjectCategory = "all" | "ai" | "fullstack" | "frontend";
 
@@ -14,13 +15,39 @@ interface PortfolioProject extends Omit<ProjectCardProps, "index"> {
 }
 
 const CATEGORIES: Array<{ id: ProjectCategory; label: string }> = [
-  { id: "all", label: "Все проекты (3)" },
+  { id: "all", label: "Все проекты (4)" },
   { id: "fullstack", label: "Fullstack & Real-time" },
-  { id: "ai", label: "ML & Промышленный AI" },
+  { id: "ai", label: "AI & ML" },
   { id: "frontend", label: "Графика & WebGL" },
 ];
 
 const projects: PortfolioProject[] = [
+  {
+    title: "FinOps Copilot",
+    categoryLabel: "B2B SaaS & AI Copilot",
+    categories: ["fullstack", "ai"],
+    description:
+      "B2B SaaS-платформа продуктовой и финансовой аналитики на 52 000+ транзакциях с AI-агентом расследования аномалий, SSE-стримингом шагов, pgvector RAG и RBAC.",
+    highlights: [
+      "Робастный детектор аномалий (Median + MAD) и SQL-агрегации в PostgreSQL с кэшем Redis",
+      "AI Copilot по SSE: 4 Zod-инструмента, гибридный pgvector + FTS поиск регламентов и отмена через AbortController",
+      "Виртуализированная таблица (TanStack Table + Virtual), фоновый CSV-экспорт в BullMQ и RBAC (OWNER / ANALYST / VIEWER)",
+    ],
+    image: finopsImg.src,
+    liveUrl: "https://finops-copilot-smoky.vercel.app/",
+    sourceUrl: "https://github.com/Arladnice/finops-copilot",
+    tags: ["Next.js 16", "NestJS", "PostgreSQL / pgvector", "Redis / BullMQ", "SSE", "TypeScript"],
+    architecture: {
+      challenge:
+        "Объединить быструю аналитику по 52 000+ транзакциям, устойчивый поиск аномалий, потокового AI-агента с инструментами и фоновую выгрузку данных без блокировки UI и API.",
+      solution:
+        "Построен pnpm-монорепозиторий с единым пакетом Zod-контрактов (@finops/shared), слоистой архитектурой фронтенда (shared ← entities ← features ← widgets ← app), raw SQL-агрегациями + кэшированием в Redis, очередью BullMQ с курсорной пагинацией и single-flight ротацией JWT-токенов.",
+      stackDetails:
+        "Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS v4, TanStack Table v8 + Virtual + NestJS, Prisma, PostgreSQL (pgvector HNSW + GIN FTS), Redis (ioredis), BullMQ, OpenAPI Swagger.",
+      testsAndDeploy:
+        "25 unit/component тестов (Vitest), Playwright E2E, Dependency Cruiser + eslint-plugin-boundaries, React Doctor 100/100; деплой на Vercel, Render (Docker), Neon и Redis Cloud.",
+    },
+  },
   {
     title: "DrawIt Diagram Editor",
     categoryLabel: "Visual Editor & Graphs",
@@ -138,7 +165,7 @@ export default function ProjectsSection() {
             </span>
           </h2>
           <p className="max-w-2xl mx-auto text-base sm:text-lg text-white/45 mb-8">
-            Прикладные fullstack- и frontend-системы: промышленный тренажёр с ML и WebSocket, редактор диаграмм на React Flow и 3D WebGL-игра
+            Прикладные fullstack- и frontend-системы: B2B FinOps-платформа с AI-агентом, промышленный тренажёр с ML и WebSocket, редактор диаграмм и 3D WebGL-игра
           </p>
 
           {/* Filter Pills */}
