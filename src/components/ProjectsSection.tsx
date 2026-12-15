@@ -46,7 +46,7 @@ const projects: PortfolioProject[] = [
       stackDetails:
         "Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS v4, TanStack Table v8 + Virtual + NestJS, Prisma, PostgreSQL (pgvector HNSW + GIN FTS), Redis (ioredis), BullMQ, Gemini (gemini-3.5-flash-lite, OpenAI-compatible API), OpenAPI Swagger.",
       testsAndDeploy:
-        "58 unit/component-тестов (Vitest) и full-stack Playwright E2E в GitHub Actions на PostgreSQL pgvector и Redis, Dependency Cruiser + eslint-plugin-boundaries; деплой на Vercel, Render (Docker), Neon и Redis Cloud.",
+        "67 unit/component-тестов (Vitest) и full-stack Playwright E2E в GitHub Actions на PostgreSQL pgvector и Redis, Dependency Cruiser + eslint-plugin-boundaries; деплой на Vercel, Render (Docker), Neon и Redis Cloud.",
     },
   },
   {
