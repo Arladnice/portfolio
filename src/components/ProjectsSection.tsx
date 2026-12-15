@@ -27,11 +27,12 @@ const projects: PortfolioProject[] = [
     categoryLabel: "B2B SaaS & AI Copilot",
     categories: ["fullstack", "ai"],
     description:
-      "B2B SaaS-платформа продуктовой и финансовой аналитики на 52 000+ транзакциях с AI-агентом расследования аномалий, SSE-стримингом шагов, pgvector RAG и RBAC.",
+      "B2B SaaS-платформа продуктовой и финансовой аналитики на 52 000+ транзакциях с AI-агентом расследования аномалий (Gemini с авто-fallback на demo-режим), SSE-стримингом шагов, гибридным RRF-поиском по pgvector и RBAC.",
     highlights: [
       "Робастный детектор аномалий (Median + MAD) и SQL-агрегации в PostgreSQL с кэшем Redis",
-      "AI Copilot по SSE: 4 Zod-инструмента, гибридный pgvector + FTS поиск регламентов и отмена через AbortController",
-      "Виртуализированная таблица (TanStack Table + Virtual), фоновый CSV-экспорт в BullMQ и RBAC (OWNER / ANALYST / VIEWER)",
+      "AI Copilot по SSE на Gemini (OpenAI-compatible, thought_signature) с авто-fallback на demo; 4 Zod-инструмента, RRF-поиск (pgvector HNSW + FTS) и безопасный Markdown-отчёт с экспортом .md",
+      "Фоновый CSV-экспорт: BullMQ с курсорной пагинацией, gzip-сжатие результата в Redis; виртуализированная таблица (TanStack Table + Virtual)",
+      "RBAC (OWNER / ANALYST / VIEWER), защита от cross-tenant IDOR и атомарная ротация refresh-токенов",
     ],
     image: finopsImg.src,
     liveUrl: "https://finops-copilot-smoky.vercel.app/",
@@ -39,13 +40,13 @@ const projects: PortfolioProject[] = [
     tags: ["Next.js 16", "NestJS", "PostgreSQL / pgvector", "Redis / BullMQ", "SSE", "TypeScript"],
     architecture: {
       challenge:
-        "Объединить быструю аналитику по 52 000+ транзакциям, устойчивый поиск аномалий, потокового AI-агента с инструментами и фоновую выгрузку данных без блокировки UI и API.",
+        "Объединить быструю аналитику по 52 000+ транзакциям, устойчивый поиск аномалий, потокового AI-агента с инструментами (с деградацией на demo при сбое LLM) и фоновую выгрузку данных без блокировки UI и API, сохранив изоляцию данных между тенантами.",
       solution:
-        "Построен pnpm-монорепозиторий с единым пакетом Zod-контрактов (@finops/shared), слоистой архитектурой фронтенда (shared ← entities ← features ← widgets ← app), raw SQL-агрегациями + кэшированием в Redis, очередью BullMQ с курсорной пагинацией и single-flight ротацией JWT-токенов.",
+        "Построен pnpm-монорепозиторий с единым пакетом Zod-контрактов (@finops/shared), слоистой архитектурой фронтенда (shared ← entities ← features ← widgets ← app), raw SQL-агрегациями + кэшированием в Redis, гибридным поиском регламентов через RRF (pgvector HNSW + FTS), очередью BullMQ с курсорной пагинацией и gzip-сжатием CSV в Redis, проверкой владельца ресурса (защита от cross-tenant IDOR) и атомарной ротацией refresh-токенов.",
       stackDetails:
-        "Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS v4, TanStack Table v8 + Virtual + NestJS, Prisma, PostgreSQL (pgvector HNSW + GIN FTS), Redis (ioredis), BullMQ, OpenAPI Swagger.",
+        "Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS v4, TanStack Table v8 + Virtual + NestJS, Prisma, PostgreSQL (pgvector HNSW + GIN FTS), Redis (ioredis), BullMQ, Gemini (gemini-3.5-flash-lite, OpenAI-compatible API), OpenAPI Swagger.",
       testsAndDeploy:
-        "25 unit/component тестов (Vitest), Playwright E2E, Dependency Cruiser + eslint-plugin-boundaries, React Doctor 100/100; деплой на Vercel, Render (Docker), Neon и Redis Cloud.",
+        "58 unit/component-тестов (Vitest) и full-stack Playwright E2E в GitHub Actions на PostgreSQL pgvector и Redis, Dependency Cruiser + eslint-plugin-boundaries; деплой на Vercel, Render (Docker), Neon и Redis Cloud.",
     },
   },
   {
