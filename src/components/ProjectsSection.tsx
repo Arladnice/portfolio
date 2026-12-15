@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Rocket } from "lucide-react";
 import ProjectCard, { type ProjectCardProps } from "./ProjectCard";
 import drawitImg from "../../public/drawit.png";
-import elouImg from "../../public/elou-avt.png";
+import elouImg from "../../public/elou-avt.jpg";
 import crashGameImg from "../../public/crash-game.png";
 import finopsImg from "../../public/finops-copilot.png";
 
